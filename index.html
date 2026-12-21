@@ -149,12 +149,6 @@ footer{border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:va
     <div class="calls" id="close"></div>
   </section>
 
-  <section class="sec" id="s-teams">
-    <header class="reveal"><h2>Team cards</h2>
-      <p class="muted">The number above each bar is the team's league rank in that category (1 is best). Bar height is how often they would win it against the whole league. The dashed line is 50%.</p></header>
-    <div class="cards" id="teams"></div>
-  </section>
-
   <footer>
     <span>For fun, not proof. A season is a small sample and luck evens out slowly.</span>
     <span id="foot"></span>
@@ -219,14 +213,6 @@ function render(){
       <span class="muted"><b style="color:var(--ink)">${c.cat}</b> <span class="num">${a} to ${b}</span>. Flip it: ${c.flip}.</span></div>`}).join('')
     || '<p class="muted">No one-category matchups yet.</p>';
 
-  // team cards
-  const rank={}; S.cats.forEach(c=>{const o=[...T].sort((a,b)=>b.cat[c]-a.cat[c]); rank[c]={}; o.forEach((t,i)=>{rank[c][t.id]=(i>0&&o[i-1].cat[c]===t.cat[c])?rank[c][o[i-1].id]:i+1})});
-  $('teams').innerHTML=act.map((t,i)=>{const ws=[...t.weeks].sort((a,b)=>b.aw-a.aw), bw=ws[0], ww=ws[ws.length-1];
-    const col=t.luck>0.05?'var(--warm)':t.luck<-0.05?'var(--cool)':'var(--muted)';
-    return `<div class="panel team reveal" style="--i:${i%3}"><div class="top"><h3>${esc(t.name)}</h3><span class="chip num"><i class="dot" style="background:${col}"></i>luck ${sgn(t.luck)}</span></div>
-      <div class="kv"><span><b class="num">${rec(t)}</b>record</span><span><b class="num">${f1(t.xw)}</b>expected wins</span><span><b class="num">${Math.round(t.oppStr*100)}%</b>opponent strength</span></div>
-      <div class="dna">${S.cats.map((c,j)=>{const r=rank[c][t.id]; return `<div tabindex="0" data-tip="${c}: ranked ${r} of ${T.length}. Would win it vs ${Math.round(t.cat[c]*100)}% of the league; won it in ${Math.round(t.catActual[c]*100)}% of real matchups"><b class="num${r<=3?' top':''}">${r}</b><i style="--i:${j};height:${Math.max(2,Math.round(t.cat[c]*66))}px"></i>${c}</div>`}).join('')}</div>
-      <span class="note">Best week: W${bw.wk} (beat ${bw.aw} of 11). Worst: W${ww.wk} (beat ${ww.aw}).</span></div>`}).join('');
   observe();
 }
 
